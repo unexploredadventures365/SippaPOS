@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf6ee;
+  --paper-card: #ffffff;
+  --ink: #241d17;
+  --ink-soft: #6b5f52;
+  --coffee: #4a3226;
+  --coffee-dark: #2e1e15;
+  --sage: #3f6b4f;
+  --sage-dark: #2e4f3a;
+  --amber: #d9a441;
+  --amber-dark: #a97a20;
+  --rust: #b34728;
+  --line: #e7dfd1;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jbmono);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-coffee: var(--coffee);
+  --color-coffee-dark: var(--coffee-dark);
+  --color-sage: var(--sage);
+  --color-sage-dark: var(--sage-dark);
+  --color-amber: var(--amber);
+  --color-amber-dark: var(--amber-dark);
+  --color-rust: var(--rust);
+  --color-line: var(--line);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Ticket / receipt signature motif, used for order tokens */
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before,
+.ticket-edge::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+.ticket-edge::before { left: -8px; }
+.ticket-edge::after { right: -8px; }
+
+.perforation {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0,
+    var(--line) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  height: 1px;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--coffee-dark);
+}
